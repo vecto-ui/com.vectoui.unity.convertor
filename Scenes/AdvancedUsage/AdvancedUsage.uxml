@@ -1,0 +1,198 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="../GettingStarted/GettingStarted.uss" />
+    <Style src="Figures.uss" />
+    <ui:VisualElement class="guide" name="vectoui-learning-guide">
+        <ui:VisualElement class="masthead">
+            <ui:VisualElement class="masthead-title">
+                <ui:Label class="title" text="VectoUI for Unity" />
+                <ui:Label class="subtitle guide-en" text="Advanced Usage" />
+                <ui:Label class="subtitle guide-zh" text="插件进阶用法" />
+            </ui:VisualElement>
+            <ui:VisualElement class="guide-toolbar" name="guide-toolbar" />
+        </ui:VisualElement>
+        <ui:ScrollView name="guide-scroll" class="guide-scroll" mode="Vertical" vertical-scroller-visibility="AlwaysVisible">
+            <ui:VisualElement class="page guide-en">
+                <ui:VisualElement class="section">
+                    <ui:Label class="body" text="Use these VectoUI workflows and examples to streamline UI development in Unity." />
+                </ui:VisualElement>
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading" text="Design guidelines" />
+                    <ui:Label class="body" text="Follow the appropriate guide to make generated components more predictable:" />
+                    <ui:Label class="body" text="• Photoshop design guidelines&#10;https://www.vectoui.com/docs/design-guidelines/ps-guidelines" />
+                    <ui:Label class="body" text="• Sketch design guidelines&#10;https://www.vectoui.com/docs/design-guidelines/sketch-guidelines" />
+                    <ui:Label class="body" text="Use these naming prefixes to match common components and containers:" />
+                    <ui:VisualElement class="guide-table-row guide-table-header">
+                        <ui:Label class="guide-table-cell" text="Node prefix" />
+                        <ui:Label class="guide-table-cell" text="Meaning" />
+                        <ui:Label class="guide-table-cell guide-table-notes" text="Notes" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="guide-table-row">
+                        <ui:Label class="guide-table-cell" text="btn_" />
+                        <ui:Label class="guide-table-cell" text="Button" />
+                        <ui:Label class="guide-table-cell guide-table-notes" text="Put the prefix on the button background layer or node." />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="guide-table-row">
+                        <ui:Label class="guide-table-cell" text="button_" />
+                        <ui:Label class="guide-table-cell" text="Button" />
+                        <ui:Label class="guide-table-cell guide-table-notes" text="Put the prefix on the button background layer or node." />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="guide-table-row">
+                        <ui:Label class="guide-table-cell" text="txt_" />
+                        <ui:Label class="guide-table-cell" text="Text" />
+                        <ui:Label class="guide-table-cell guide-table-notes" text="" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="guide-table-row">
+                        <ui:Label class="guide-table-cell" text="ic_" />
+                        <ui:Label class="guide-table-cell" text="Icon" />
+                        <ui:Label class="guide-table-cell guide-table-notes" text="" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="guide-table-row">
+                        <ui:Label class="guide-table-cell" text="icon_" />
+                        <ui:Label class="guide-table-cell" text="Icon" />
+                        <ui:Label class="guide-table-cell guide-table-notes" text="" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="guide-table-row">
+                        <ui:Label class="guide-table-cell" text="img_" />
+                        <ui:Label class="guide-table-cell" text="Image or graphic" />
+                        <ui:Label class="guide-table-cell guide-table-notes" text="" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="guide-table-row">
+                        <ui:Label class="guide-table-cell" text="group_" />
+                        <ui:Label class="guide-table-cell" text="Group or container" />
+                        <ui:Label class="guide-table-cell guide-table-notes" text="Use for group folders or parent containers." />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="guide-table-row">
+                        <ui:Label class="guide-table-cell" text="canvas_" />
+                        <ui:Label class="guide-table-cell" text="Canvas" />
+                        <ui:Label class="guide-table-cell guide-table-notes" text="Use when the layer needs an additional Canvas component." />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading" text="VectoUI component binding" />
+                    <ui:Label class="body" text="Component binding attaches scripts and components as VectoUI generates a Prefab. It matches each node name against the configured binding rules. The defaults cover common uGUI components. You can also bind components specific to your project." />
+                    <ui:Label class="body" text="• [1] Enable component binding." />
+                    <ui:Label class="body" text="• [2] Open the binding rules." />
+                    <ui:VisualElement class="figure advanced-usage-sc01" name="advanced-usage-sc01" />
+                    <ui:Label class="body" text="• [3] Review the default matching rules in the binding rules panel and modify them as needed." />
+                    <ui:VisualElement class="figure advanced-usage-sc02" name="advanced-usage-sc02" />
+                    <ui:Label class="body" text="• [4] To bind a custom component, set Bind Type to Custom." />
+                    <ui:VisualElement class="figure advanced-usage-sc03" name="advanced-usage-sc03" />
+                    <ui:Label class="code" text="using UnityEngine;&#10;using UnityEngine.UI;&#10;&#10;public class GamePetIcon : MonoBehaviour&#10;{&#10;    void Start()&#10;    {&#10;        var img = GetComponent&lt;Image&gt;();&#10;        img.sprite = Resources.Load&lt;Sprite&gt;(&quot;icons/pet_icon&quot;);&#10;        // Add project-specific logic here.&#10;    }&#10;}" />
+                    <ui:Label class="guide-subheading" text="Usage notes" />
+                    <ui:Label class="body" text="• Use binding for straightforward tasks such as attaching standard uGUI components or project effects like EffectFadeIn, DotweenAnimator, or CustomButton." />
+                    <ui:Label class="body" text="• Avoid using binding keywords in unrelated layer or component names, since these layers might match an unintended rule." />
+                    <ui:Label class="body" text="• Use post-processing for more complex work, such as setting properties, adjusting alignment or hierarchy, injecting references, or creating and attaching additional Prefabs under a node." />
+                </ui:VisualElement>
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading" text="VectoUI post-processing" />
+                    <ui:Label class="body" text="The post-build workflow provides a way to customize nodes and components during Prefab generation. Implement the IVectoUINodePostProcess interface to apply the project’s node-processing behavior." />
+                    <ui:Label class="guide-subheading" text="How to use it" />
+                    <ui:Label class="body" text="Create a class in an Editor folder and implement the following method:" />
+                    <ui:Label class="code" text="public void OnNodePostBuild(VectoUIPostNodeInfo nodeInfo)" />
+                    <ui:Label class="body" text="For each node in the generated Prefab, VectoUI calls the registered implementations in order and passes data about the current node." />
+                    <ui:Label class="guide-subheading" text="Example" />
+                    <ui:Label class="body" text="The following project example adjusts TextMeshPro labels in a generated popup to match the design. It takes over text bounds adjustment, disables raycasts, sets bold text and a project material, and stretches the text rect." />
+                    <ui:Label class="code" text="public class CustomVectoUIPostProcess : IVectoUINodePostProcess&#10;{&#10;    public static bool enablePostProcess = true;&#10;&#10;    public void OnNodePostBuild(VectoUIPostNodeInfo nodeInfo)&#10;    {&#10;        if (!enablePostProcess)&#10;            return;&#10;&#10;        if (nodeInfo.GameObject.name.StartsWith(&quot;txt_&quot;))&#10;        {&#10;            Debug.Log($&quot;=== Adjust text: {nodeInfo.GameObject.name}&quot;);&#10;            // Take over text bounds adjustment.&#10;            nodeInfo.SkipDefaultTextBoundsAdjustment = true;&#10;&#10;            var tmpText = nodeInfo.GameObject.GetComponent&lt;TMP_Text&gt;();&#10;            if (tmpText != null)&#10;            {&#10;                tmpText.raycastTarget = false;&#10;                tmpText.fontStyle = FontStyles.Bold;&#10;                var mat = AssetDatabase.LoadAssetAtPath&lt;Material&gt;(&#10;                    &quot;Assets/Fonts/Arial_TMP/Arial - Regular Material - OL.mat&quot;);&#10;                tmpText.fontMaterial = mat;&#10;&#10;                var rc = nodeInfo.GameObject.GetComponent&lt;RectTransform&gt;();&#10;                if (rc != null)&#10;                {&#10;                    rc.SetToFullStretch(); // Project helper for full stretch.&#10;                    // Equivalent to:&#10;                    // rc.anchorMin = Vector2.zero;&#10;                    // rc.anchorMax = Vector2.one;&#10;                    // rc.offsetMin = Vector2.zero;&#10;                    // rc.offsetMax = Vector2.zero;&#10;                }&#10;            }&#10;        }&#10;    }&#10;}" />
+                    <ui:Label class="guide-subheading" text="Usage notes" />
+                    <ui:Label class="body" text="• Once the project implements IVectoUINodePostProcess, VectoUI runs it when generating Prefabs. Use a compile-time define or an explicit switch when the behavior should apply only in specific situations." />
+                    <ui:Label class="body" text="• Post-processing and VectoUIAssetBindeRule both apply during generation. Check that they do not conflict on the same components." />
+                    <ui:Label class="body" text="• Test with representative design files and contact VectoUI support if a problem persists." />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="page guide-zh">
+                <ui:VisualElement class="section">
+                    <ui:Label class="body" text="本文将介绍 VectoUI 的进阶用法，并结合实际案例，帮助开发者更好地理解如何使用 VectoUI 插件来优化 Unity3D 项目中的 UI 开发流程。" />
+                </ui:VisualElement>
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading" text="美术制作规范" />
+                    <ui:Label class="body" text="为了获得更稳定的组件生成结果，我们建议美术同学在各类设计工具中遵循以下规范：" />
+                    <ui:Label class="body" text="• PhotoShop 制作规范&#10;https://www.vectoui.com/docs/design-guidelines/ps-guidelines" />
+                    <ui:Label class="body" text="• Sketch 制作规范&#10;https://www.vectoui.com/docs/design-guidelines/sketch-guidelines" />
+                    <ui:Label class="body" text="另外，我们也整理了一些常用的命名关键字。这些关键字可以帮助开发者在实际项目中更高效地使用 VectoUI 提供的组件与工具。" />
+                    <ui:VisualElement class="guide-table-row guide-table-header">
+                        <ui:Label class="guide-table-cell" text="节点前缀" />
+                        <ui:Label class="guide-table-cell" text="代表含义" />
+                        <ui:Label class="guide-table-cell guide-table-notes" text="备注" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="guide-table-row">
+                        <ui:Label class="guide-table-cell" text="btn_" />
+                        <ui:Label class="guide-table-cell" text="按钮组件" />
+                        <ui:Label class="guide-table-cell guide-table-notes" text="请配置在按钮底板组件层/节点上" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="guide-table-row">
+                        <ui:Label class="guide-table-cell" text="button_" />
+                        <ui:Label class="guide-table-cell" text="按钮组件" />
+                        <ui:Label class="guide-table-cell guide-table-notes" text="请配置在按钮底板组件层/节点上" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="guide-table-row">
+                        <ui:Label class="guide-table-cell" text="txt_" />
+                        <ui:Label class="guide-table-cell" text="Text 文本" />
+                        <ui:Label class="guide-table-cell guide-table-notes" text="" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="guide-table-row">
+                        <ui:Label class="guide-table-cell" text="ic_" />
+                        <ui:Label class="guide-table-cell" text="图标组件" />
+                        <ui:Label class="guide-table-cell guide-table-notes" text="" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="guide-table-row">
+                        <ui:Label class="guide-table-cell" text="icon_" />
+                        <ui:Label class="guide-table-cell" text="图标组件" />
+                        <ui:Label class="guide-table-cell guide-table-notes" text="" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="guide-table-row">
+                        <ui:Label class="guide-table-cell" text="img_" />
+                        <ui:Label class="guide-table-cell" text="图片和图形组件" />
+                        <ui:Label class="guide-table-cell guide-table-notes" text="" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="guide-table-row">
+                        <ui:Label class="guide-table-cell" text="group_" />
+                        <ui:Label class="guide-table-cell" text="组群/容器" />
+                        <ui:Label class="guide-table-cell guide-table-notes" text="一般用于命名分组文件夹或作为容器父节点" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="guide-table-row">
+                        <ui:Label class="guide-table-cell" text="canvas_" />
+                        <ui:Label class="guide-table-cell" text="画布组件" />
+                        <ui:Label class="guide-table-cell guide-table-notes" text="当该层需要额外挂载 Canvas 组件时" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading" text="VectoUI 组件绑定工具" />
+                    <ui:Label class="body" text="组件绑定工具 是一个轻量级的脚本附着器。" />
+                    <ui:Label class="body" text="它用于在生成 Prefab 的过程中，根据节点命中的关键字与绑定规则，自动挂载对应的组件。" />
+                    <ui:Label class="body" text="默认支持的组件大多基于 UGUI 常用基础组件。同时也支持项目组按需绑定自定义组件。" />
+                    <ui:Label class="body" text="• [1] 点击此处开启 绑定功能开关" />
+                    <ui:Label class="body" text="• [2] 点击此处打开 绑定规则" />
+                    <ui:VisualElement class="figure advanced-usage-sc01" name="advanced-usage-sc01" />
+                    <ui:Label class="body" text="• [3] 在 绑定规则 面板中，我们已经预置了一部分默认匹配规则。项目组可以根据实际情况保留或修改" />
+                    <ui:VisualElement class="figure advanced-usage-sc02" name="advanced-usage-sc02" />
+                    <ui:Label class="body" text="• [4] 绑定规则 也支持简单扩展。若要绑定自定义组件，请将绑定类型设置为 Custom：" />
+                    <ui:VisualElement class="figure advanced-usage-sc03" name="advanced-usage-sc03" />
+                    <ui:Label class="code" text="using UnityEngine;&#10;using UnityEngine.UI;&#10;&#10;public class GamePetIcon : MonoBehaviour&#10;{&#10;    &#10;    void Start()&#10;    {&#10;        var img = GetComponent&lt;Image&gt;();&#10;        img.sprite = Resources.Load&lt;Sprite&gt;(&quot;icons/pet_icon&quot;);&#10;        // TODO: 扩展对应的逻辑&#10;    }&#10;}" />
+                    <ui:Label class="guide-subheading" text="使用注意事项" />
+                    <ui:Label class="body" text="• 组件绑定 工具主要适用于相对简单的绑定需求，比如直接绑定 UGUI 标准组件，或在指定节点上挂载项目内的特效组件，例如 EffectFadeIn、DotweenAnimator、CustomButton 等。" />
+                    <ui:Label class="body" text="• 美术同学在制作资源时，请注意不要在无关节点或组件命名中加入这些关键字，否则可能导致不必要的解析错误。" />
+                    <ui:Label class="body" text="• 如果你的需求更复杂，例如除了挂载脚本外，还需要设置属性、修改节点对齐方式、调整层级、注入外部引用，或在某个节点下动态生成并挂载一组 Prefab，请参考下文的 后构建流程。" />
+                </ui:VisualElement>
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading" text="VectoUI 生成后构建流程" />
+                    <ui:Label class="body" text="生成后构建流程 主要用于解决项目组在节点生成和组件生成阶段的复杂定制需求。" />
+                    <ui:Label class="body" text="它为项目组提供了较高自由度的扩展能力，适合有经验的开发者通过接口进行扩展，并根据项目需求实现符合预期的组件生成逻辑。" />
+                    <ui:Label class="body" text="简单来说，你可以通过 IVectoUINodePostProcess 接口编写自己的节点后处理逻辑。" />
+                    <ui:Label class="guide-subheading" text="使用方法" />
+                    <ui:Label class="body" text="在项目内任意路径的 Editor 目录下，添加一个实现 IVectoUINodePostProcess 的类，并实现对应的接口方法：" />
+                    <ui:Label class="code" text="public void OnNodePostBuild(VectoUIPostNodeInfo nodeInfo)" />
+                    <ui:Label class="body" text="在 VectoUI 的 Prefab 生成流程中，每处理一个节点，系统都会按一定顺序调用所有实现了 IVectoUINodePostProcess 的类，并传入当前节点信息，便于开发者执行自定义处理。" />
+                    <ui:Label class="body" text="下面结合一个实际案例来说明这个功能。" />
+                    <ui:Label class="guide-subheading" text="实际案例" />
+                    <ui:Label class="body" text="项目组在使用 VectoUI 落地某个 Popup 弹窗页面时，发现生成后的 Text 效果与美术预期不一致，因此需要在生成后增加自定义处理逻辑，以满足视觉要求。" />
+                    <ui:Label class="body" text="下面这段脚本是项目中自定义扩展的 后处理流程，用于对 TMP 文本执行一些自动化优化和组件处理：" />
+                    <ui:Label class="code" text="// 用户自定义的 VectoUI 节点后处理逻辑&#10;public class CustomVectoUIPostProcess: IVectoUINodePostProcess&#10;{&#10;    public static bool enablePostProcess = true;&#10;&#10;&#10;    public void OnNodePostBuild(VectoUIPostNodeInfo nodeInfo)&#10;    {&#10;        // 工具启用开关&#10;        if(!enablePostProcess)&#10;            return;&#10;&#10;        // 美术规范预先约定好的节点命名&#10;        if (nodeInfo.GameObject.name.StartsWith(&quot;txt_&quot;))&#10;        {&#10;            Debug.Log($&quot;=== fix 文本框：{nodeInfo.GameObject.name}&quot;);&#10;            // 声明自定义逻辑接管文本边界调整&#10;            nodeInfo.SkipDefaultTextBoundsAdjustment = true;&#10;&#10;            // 搜索所有的 Text 文本框&#10;            var tmpText = nodeInfo.GameObject.GetComponent&lt;TMP_Text&gt;();&#10;            if (tmpText != null)&#10;            {&#10;                // 取消文本框的可点击响应&#10;                tmpText.raycastTarget = false;&#10;&#10;                // 字体加粗&#10;                tmpText.fontStyle = FontStyles.Bold;&#10;&#10;                // 赋予 TMP 字体特效 Material&#10;                var mat  = AssetDatabase.LoadAssetAtPath&lt;Material&gt;(&quot;Assets/Fonts/Arial_TMP/Arial - Regular Material - OL.mat&quot;);&#10;                tmpText.fontMaterial = mat;&#10;                &#10;                // 文本框的节点改为宽高全拉伸&#10;                var rc = nodeInfo.GameObject.GetComponent&lt;RectTransform&gt;();&#10;                if (rc != null)&#10;                {&#10;                    rc.SetToFullStretch(); // 宽高全拉伸&#10;                    // 此处应用了 VectoUI 提供的快捷设置接口, 相当于:                       &#10;                    // rc.anchorMin = Vector2.zero;&#10;                    // rc.anchorMax = Vector2.one;&#10;                    // rc.anchoredPosition = Vector2.zero;&#10;                    // rc.sizeDelta = Vector2.zero;&#10;                    // rc.offsetMin = Vector2.zero;&#10;                    // rc.offsetMax = Vector2.zero;&#10;                }&#10;            }&#10;            &#10;        }&#10;        &#10;&#10;        // 其他逻辑...&#10;&#10;    }&#10;}" />
+                    <ui:Label class="guide-subheading" text="使用注意事项" />
+                    <ui:Label class="body" text="• 当项目中实现了 IVectoUINodePostProcess 后，这套逻辑会持续生效。若项目存在特定场景需求，可以考虑通过宏控制启用条件，或增加自定义开关。" />
+                    <ui:Label class="body" text="• IVectoUINodePostProcess 和 VectoUIAssetBindeRule 会同时生效，因此在设计使用策略时，需要特别注意二者之间的冲突问题。" />
+                    <ui:Label class="body" text="• 在使用过程中，建议多测试、多调试；如果发现问题，也欢迎反馈给 VectoUI 支持团队，帮助我们持续改进开发体验。" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:ScrollView>
+    </ui:VisualElement>
+</ui:UXML>

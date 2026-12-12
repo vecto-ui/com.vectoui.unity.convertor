@@ -1,0 +1,200 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="../GettingStarted/GettingStarted.uss" />
+    <Style src="Figures.uss" />
+    <ui:VisualElement class="guide" name="vectoui-learning-guide">
+        <ui:VisualElement class="masthead">
+            <ui:VisualElement class="masthead-title">
+                <ui:Label class="title" text="VectoUI for Unity" />
+                <ui:Label class="subtitle guide-en" text="Connect a Figma account" />
+                <ui:Label class="subtitle guide-zh" text="Figma 平台接入说明" />
+            </ui:VisualElement>
+            <ui:VisualElement class="guide-toolbar" name="guide-toolbar" />
+        </ui:VisualElement>
+        <ui:ScrollView name="guide-scroll" class="guide-scroll" mode="Vertical" vertical-scroller-visibility="AlwaysVisible">
+            <ui:VisualElement class="page guide-en">
+                <ui:VisualElement class="section">
+                    <ui:Label class="body" text="This guide explains how to connect a Figma account in the VectoUI plugin for Unity and configure a Figma Token and a Team ID." />
+                </ui:VisualElement>
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading" text="Before you begin" />
+                    <ui:Label class="body" text="Before setting up the plugin, check the following." />
+                    <ui:Label class="body" text="• The VectoUI plugin is installed in your Unity project." />
+                    <ui:Label class="body" text="• Your Figma account can access the team, project, and design file you want to use." />
+                    <ui:Label class="body" text="• The design file is in a team project so the plugin can load projects and files using the Team ID." />
+                </ui:VisualElement>
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading" text="Account settings" />
+                    <ui:Label class="guide-subheading" text="(1) Change the data source" />
+                    <ui:Label class="body" text="Open the VectoUI settings window from the Unity menu and go to Settings &gt; Account." />
+                    <ui:Label class="body" text="Select Figma in the Data Source dropdown." />
+                    <ui:Label class="code" text="Settings &gt; Account &gt; Data Source &gt; Figma" />
+                    <ui:Label class="body" text="The account page now shows the Figma settings. Configure these two fields in order." />
+                    <ui:Label class="body" text="• Figma Token" />
+                    <ui:Label class="body" text="• Figma Team IDs" />
+                    <ui:Label class="guide-subheading" text="(2) Configure the Figma Token" />
+                    <ui:Label class="guide-subheading" text="Figma Token" />
+                    <ui:Label class="body" text="The Figma Token is a Figma personal access token that authorizes the plugin to read team, project, and design data." />
+                    <ui:Label class="body" text="Create a personal access token in your Figma account settings&#10;https://www.figma.com/settings." />
+                    <ui:Label class="code" text="Figma account menu &gt; Settings" />
+                    <ui:Label class="code" text="Figma Settings &gt; Security &gt; Personal access tokens &gt; Generate new token" />
+                    <ui:Label class="body" text="When creating the token, include these scopes." />
+                    <ui:Label class="body" text="• current_user:read" />
+                    <ui:Label class="body" text="• file_content:read" />
+                    <ui:Label class="body" text="• projects:read" />
+                    <ui:Label class="body" text="• library_content:read" />
+                    <ui:Label class="body" text="Choose an expiration date that fits your project's development schedule." />
+                    <ui:Label class="body" text="Figma displays the token only once after you create it. Save it somewhere secure." />
+                    <ui:VisualElement class="figure img-figma-support-4" name="img-figma-support-4" />
+                    <ui:VisualElement class="figure img-figma-support-5" name="img-figma-support-5" />
+                    <ui:Label class="body" text="Return to Settings &gt; Account in VectoUI, paste the token into Figma Token, and click Set." />
+                    <ui:Label class="code" text="Figma Token: ••••••••    Set" />
+                    <ui:Label class="body" text="A check mark appears to the right of the field when the token is saved." />
+                    <ui:Label class="guide-subheading" text="(3) Configure a Figma Team ID" />
+                    <ui:Label class="guide-subheading" text="Team ID" />
+                    <ui:Label class="body" text="The Figma API does not reliably provide a list of teams for a personal account, so the plugin needs a Team ID." />
+                    <ui:Label class="body" text="You can find the Team ID in the team's address in the Figma web app." />
+                    <ui:Label class="body" text="Open the team and copy its URL from your browser's address bar. The example below shows the typical format." />
+                    <ui:Label class="code" text="Example team URL&#10;https://www.figma.com/files/team/1234567890123456789/TeamName" />
+                    <ui:Label class="guide-subheading" text="Parse the URL automatically" />
+                    <ui:Label class="body" text="Copy the URL from your browser, then click Parse from URL in VectoUI to fill in the team details." />
+                    <ui:Label class="body" text="Click Add Team. The team appears under Configured Teams." />
+                    <ui:Label class="code" text="Parse from URL → Team ID: 1234567890123456789 → Confirm → Add Team" />
+                    <ui:Label class="guide-subheading" text="Enter the team manually" />
+                    <ui:Label class="body" text="If the plugin cannot parse the URL, you can enter the team details manually. Use a team address like the following." />
+                    <ui:Label class="code" text="https://www.figma.com/files/team/1234567890123456789/TeamName" />
+                    <ui:Label class="body" text="In this example, 1234567890123456789 is the Team ID." />
+                    <ui:Label class="body" text="In the Figma Team IDs section, fill in the following fields." />
+                    <ui:Label class="body" text="• Team ID is the numeric ID from the URL." />
+                    <ui:Label class="body" text="• Team Name is a name that helps you identify the team." />
+                    <ui:Label class="body" text="Click Add Team. The team appears under Configured Teams." />
+                </ui:VisualElement>
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading" text="Generate a UI Prefab" />
+                    <ui:Label class="body" text="After configuring a Figma Token and at least one Team ID, return to the VectoUI Converter window and refresh the team list." />
+                    <ui:Label class="body" text="The plugin loads Figma data in this order." />
+                    <ui:Label class="body" text="1. Load team projects using the configured Team ID." />
+                    <ui:Label class="body" text="2. Select a project to load its Figma files." />
+                    <ui:Label class="body" text="3. Select the design file to generate its UI." />
+                    <ui:Label class="body" text="Find the Figma design you want and click Generate Prefab to create its Unity UI Prefab." />
+                </ui:VisualElement>
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading" text="Troubleshooting" />
+                    <ui:Label class="guide-subheading" text="The token does not work" />
+                    <ui:Label class="body" text="Check that the Figma Token is still valid and that you included these scopes when you created it." />
+                    <ui:Label class="body" text="• file_content:read" />
+                    <ui:Label class="body" text="• projects:read" />
+                    <ui:Label class="body" text="• current_user:read" />
+                    <ui:Label class="body" text="If the token was deleted, expired, or lacks the required scopes, create a new token in Figma account settings. Return to the plugin and click Set to save the replacement." />
+                    <ui:Label class="guide-subheading" text="The team or project list is empty" />
+                    <ui:Label class="body" text="Check the following." />
+                    <ui:Label class="body" text="• The Team ID comes from the URL of the team you want to use." />
+                    <ui:Label class="body" text="• The Figma account has joined that team." />
+                    <ui:Label class="body" text="• The account that owns the token can access the team's projects and files." />
+                    <ui:Label class="body" text="If you copied the wrong URL, copy the team address again from the Figma web app, then choose Parse from URL or enter its ID manually." />
+                    <ui:Label class="guide-subheading" text="The design does not generate" />
+                    <ui:Label class="body" text="Check that the file opens in the Figma web app and that the account that owns the token can access it." />
+                    <ui:Label class="body" text="If the plugin reports a failed Figma request, use the HTTP status or Figma's response to investigate." />
+                    <ui:Label class="body" text="• 401 means Figma did not accept the token." />
+                    <ui:Label class="body" text="• 403 means the account lacks permission to access the team, project, or file." />
+                    <ui:Label class="body" text="• 404 means the file could not be found with the current token." />
+                    <ui:Label class="body" text="• 429 means the Figma API rate limit was reached. Try again later." />
+                    <ui:Label class="guide-subheading" text="The API rate limit has been reached" />
+                    <ui:Label class="body" text="Figma applies rate limits to personal access tokens, including requests to resources on Professional plans. The limit depends on the endpoint, your seat, and the plan that hosts the requested resource. If you receive a 429 response, wait for the period indicated by Retry-After before retrying. See Figma REST API rate limits&#10;https://developers.figma.com/docs/rest-api/rate-limits/." />
+                    <ui:Label class="body" text="Choose a token expiration that matches how long you need to convert designs. When the token expires, create a replacement and save it in the plugin if you still need access." />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="page guide-zh">
+                <ui:VisualElement class="section">
+                    <ui:Label class="body" text="本文介绍如何在 VectoUI Unity 插件中接入 Figma 账号, 并配置 Figma Token 与 Team ID." />
+                </ui:VisualElement>
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading" text="接入前准备" />
+                    <ui:Label class="body" text="在开始配置前, 请确认:" />
+                    <ui:Label class="body" text="• Unity 项目中已安装 VectoUI 插件" />
+                    <ui:Label class="body" text="• 当前 Figma 账号可以访问目标团队、项目和设计稿" />
+                    <ui:Label class="body" text="• 目标设计稿位于团队项目中, 方便插件通过 Team ID 加载项目与文件" />
+                </ui:VisualElement>
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading" text="账号设置" />
+                    <ui:Label class="guide-subheading" text="(1) 切换数据源" />
+                    <ui:Label class="body" text="打开 Unity 菜单中的 VectoUI 设置窗口, 进入 设置/账号 页面." />
+                    <ui:Label class="body" text="在 数据源 下拉选项中选择 Figma." />
+                    <ui:Label class="code" text="设置 &gt; 账号 &gt; 数据源 &gt; Figma" />
+                    <ui:Label class="body" text="选择后, 页面会切换为 Figma 账号配置项, 需要依次配置:" />
+                    <ui:Label class="body" text="• Figma Token" />
+                    <ui:Label class="body" text="• Figma Team IDs" />
+                    <ui:Label class="guide-subheading" text="(2) 配置 Figma Token" />
+                    <ui:Label class="guide-subheading" text="Figma Token" />
+                    <ui:Label class="body" text="Figma Token 为 Figma 账号的 Personal Access Token, 用于授权插件读取 Figma 团队、项目和设计稿数据." />
+                    <ui:Label class="body" text="可在 Figma 的 账号设置&#10;https://www.figma.com/settings 页面创建 Personal Access Token." />
+                    <ui:Label class="code" text="Figma 账号菜单 &gt; Settings" />
+                    <ui:Label class="code" text="Figma 设置 &gt; Security &gt; Personal access tokens &gt; Generate new token" />
+                    <ui:Label class="body" text="创建 Token 时, 请确保包含以下权限:" />
+                    <ui:Label class="body" text="• current_user:read" />
+                    <ui:Label class="body" text="• file_content:read" />
+                    <ui:Label class="body" text="• projects:read" />
+                    <ui:Label class="body" text="• library_content:read" />
+                    <ui:Label class="body" text="天数选择项目开发合适的周期即可." />
+                    <ui:Label class="body" text="注意: Access Token 生成后只有一次展示机会, 请妥善保存生成的 Token 的内容" />
+                    <ui:VisualElement class="figure img-figma-support-4" name="img-figma-support-4" />
+                    <ui:VisualElement class="figure img-figma-support-5" name="img-figma-support-5" />
+                    <ui:Label class="body" text="创建完成后, 回到插件的 设置/账号 页面, 将 Token 填入 Figma Token 输入框, 并点击 Set 保存." />
+                    <ui:Label class="code" text="Figma Token：••••••••    设置" />
+                    <ui:Label class="body" text="若 Token 保存成功, 输入框右侧会显示勾选状态." />
+                    <ui:Label class="guide-subheading" text="(3) 配置 Figma Team ID" />
+                    <ui:Label class="guide-subheading" text="Team ID" />
+                    <ui:Label class="body" text="Figma API 无法稳定自动获取个人账号下的团队列表, 因此需要手动配置 Team ID." />
+                    <ui:Label class="body" text="可通过 Figma 网页版团队地址获取 Team ID." />
+                    <ui:Label class="body" text="进入目标团队后, 复制浏览器地址栏中的 URL, 格式通常如下:" />
+                    <ui:Label class="code" text="团队 URL 示例&#10;https://www.figma.com/files/team/1234567890123456789/TeamName" />
+                    <ui:Label class="guide-subheading" text="自动从 URL 输入" />
+                    <ui:Label class="body" text="选中浏览器上的地址, 复制地址. 然后再 VectoUI 的版本中点击 从 URL 解析, 可以直接识别." />
+                    <ui:Label class="body" text="点击 Add Team 后, 该团队会出现在 Configured Teams 列表中." />
+                    <ui:Label class="code" text="从 URL 解析 → Team ID：1234567890123456789 → 确定 → Add Team" />
+                    <ui:Label class="guide-subheading" text="手动输入" />
+                    <ui:Label class="body" text="如果 URL 无法被解析, 也可以手动输入" />
+                    <ui:Label class="code" text="https://www.figma.com/files/team/1234567890123456789/TeamName" />
+                    <ui:Label class="body" text="其中 1234567890123456789 就是该团队的 Team ID." />
+                    <ui:Label class="body" text="在插件 Figma Team IDs 区域中, 填入:" />
+                    <ui:Label class="body" text="• Team ID: 从 URL 中复制出的数字 ID" />
+                    <ui:Label class="body" text="• Team Name: 便于识别的团队名称" />
+                    <ui:Label class="body" text="点击 Add Team 后, 该团队会出现在 Configured Teams 列表中." />
+                </ui:VisualElement>
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading" text="生成 UI 组件" />
+                    <ui:Label class="body" text="成功配置 Figma Token 和至少一个 Team ID 后, 即可回到 VectoUI 转换窗口刷新团队." />
+                    <ui:Label class="body" text="插件会按以下顺序加载 Figma 数据:" />
+                    <ui:Label class="body" text="1. 根据已配置的 Team ID 获取团队项目" />
+                    <ui:Label class="body" text="2. 选择项目后获取项目下的 Figma 文件" />
+                    <ui:Label class="body" text="3. 选择目标设计稿后生成对应的 UI 组件" />
+                    <ui:Label class="body" text="找到想要生成的 Figma 设计稿后, 点击 生成 Prefab 即可生成对应的 Unity UI 组件." />
+                </ui:VisualElement>
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading" text="常见问题" />
+                    <ui:Label class="guide-subheading" text="Token 无法使用" />
+                    <ui:Label class="body" text="请检查 Figma Token 是否仍然有效, 并确认创建 Token 时已包含:" />
+                    <ui:Label class="body" text="• file_content:read" />
+                    <ui:Label class="body" text="• projects:read" />
+                    <ui:Label class="body" text="• current_user:read" />
+                    <ui:Label class="body" text="如果 Token 已被删除、过期或权限不足, 请在 Figma 账号设置中重新创建 Token, 并回到插件中重新点击 Set 保存." />
+                    <ui:Label class="guide-subheading" text="团队或项目为空" />
+                    <ui:Label class="body" text="请确认:" />
+                    <ui:Label class="body" text="• Team ID 是否来自目标团队 URL" />
+                    <ui:Label class="body" text="• 当前 Figma 账号是否已经加入该团队" />
+                    <ui:Label class="body" text="• Token 对应的账号是否有权限访问该团队下的项目和文件" />
+                    <ui:Label class="body" text="若团队 URL 复制错误, 可重新复制 Figma 网页版团队地址, 再使用 Parse from URL 或手动填写." />
+                    <ui:Label class="guide-subheading" text="设计稿无法生成" />
+                    <ui:Label class="body" text="请确认目标文件可以在 Figma 网页版中正常打开, 且当前 Token 对应账号拥有访问权限." />
+                    <ui:Label class="body" text="如果插件提示 Figma 请求失败, 可根据提示中的 HTTP 状态或 Figma 返回信息判断:" />
+                    <ui:Label class="body" text="• 401: Token 无效或未被 Figma 接受" />
+                    <ui:Label class="body" text="• 403: Token 可用, 但账号无权访问该团队、项目或文件" />
+                    <ui:Label class="body" text="• 404: 当前 Token 无法找到该文件" />
+                    <ui:Label class="body" text="• 429: Figma 接口请求频率受限, 可稍后重试" />
+                    <ui:Label class="guide-subheading" text="接口无法继续访问（超限）" />
+                    <ui:Label class="body" text="Figma 会限制 Personal Access Token 的请求频率，包括访问 Professional 套餐下的资源。限制取决于接口、账号席位以及资源所在的套餐。收到 429 时，按 Retry-After 指定的时间等待后再试。详见 Figma REST API 速率限制&#10;https://developers.figma.com/docs/rest-api/rate-limits/。" />
+                    <ui:Label class="body" text="按转换设计稿所需的周期设置 Token 有效期。过期后，如果还需要访问，可重新生成并保存到插件。" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:ScrollView>
+    </ui:VisualElement>
+</ui:UXML>

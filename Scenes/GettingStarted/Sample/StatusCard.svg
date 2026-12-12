@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="248" viewBox="0 0 400 248">
+  <rect id="img_background" width="400" height="248" rx="20" fill="#10192A"/>
+  <g id="group_status">
+    <circle id="ic_status" cx="52" cy="56" r="22" fill="#4FD2BE"/>
+    <path id="ic_check" d="m43 56 6 6 12-13" fill="none" stroke="#10192A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect id="img_title_bar" x="88" y="42" width="184" height="12" rx="6" fill="#E4EDF8"/>
+    <rect id="img_caption_bar" x="88" y="64" width="132" height="8" rx="4" fill="#8DA6BF"/>
+  </g>
+  <g id="group_details">
+    <rect id="img_detail_row_1" x="30" y="106" width="340" height="12" rx="6" fill="#2C415A"/>
+    <rect id="img_detail_row_2" x="30" y="130" width="248" height="12" rx="6" fill="#2C415A"/>
+  </g>
+  <g id="btn_continue">
+    <rect id="img_button_base" x="30" y="176" width="148" height="42" rx="10" fill="#4FD2BE"/>
+    <path id="ic_arrow" d="M87 197h34m-9-9 9 9-9 9" fill="none" stroke="#10192A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

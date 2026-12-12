@@ -1,0 +1,155 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="../GettingStarted/GettingStarted.uss" />
+    <ui:VisualElement class="guide" name="vectoui-learning-guide">
+        <ui:VisualElement class="masthead">
+            <ui:VisualElement class="masthead-title">
+                <ui:Label class="title" text="VectoUI for Unity" />
+                <ui:Label class="subtitle guide-en" text="Figma design guidelines" />
+                <ui:Label class="subtitle guide-zh" text="Figma 美术制作规范" />
+            </ui:VisualElement>
+            <ui:VisualElement class="guide-toolbar" name="guide-toolbar" />
+        </ui:VisualElement>
+        <ui:ScrollView name="guide-scroll" class="guide-scroll" mode="Vertical" vertical-scroller-visibility="AlwaysVisible">
+            <ui:VisualElement class="page guide-en">
+                <ui:VisualElement class="section">
+                    <ui:Label class="body" text="Follow these VectoUI guidelines to convert your Figma designs into accurate and consistent Unity UI. The Frame and layer structure in Figma determines the node hierarchy in Unity." />
+                </ui:VisualElement>
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading" text="1. Project conventions" />
+                    <ui:Label class="body" text="• Use a consistent artboard. Agree on a fixed top-level Frame size for the project, such as 1920x1080, and use that Frame as the root of a complete UI screen." />
+                    <ui:Label class="body" text="• Use English names. Use only English letters, numbers, and underscores in the names of Pages, Frames, Groups, Components, layers, and exported assets, such as icon_gold_big. Chinese characters, spaces, and special characters can cause conversion or compilation errors." />
+                    <ui:Label class="body" text="• Remove unused work. Before converting, delete redundant layers outside the top-level Frame and remove hidden or temporary test layers." />
+                    <ui:Label class="body" text="• Keep one screen per design. Include only the content you want to generate in a top-level Frame. Put separate states, dialogs, and pages in their own Frames so unrelated nodes are left out of the conversion." />
+                </ui:VisualElement>
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading" text="2. Frames, Groups, and hierarchy" />
+                    <ui:Label class="body" text="• Use Frames for structure. A Figma Frame or Group becomes a parent GameObject in Unity. Prefer a Frame when you need explicit dimensions, clipping bounds, or a layout container." />
+                    <ui:Label class="body" text="• Group related elements. Place related elements, such as a background, icon, label, and button states, in the same Frame or Group. Avoid placing many disconnected layers directly under the root." />
+                    <ui:Label class="body" text="• Remove unnecessary nesting. Merge or delete empty Groups, single-child Groups, and temporary Groups before converting to keep the Unity hierarchy readable." />
+                    <ui:Label class="body" text="• Check clipping. A Frame with Clip content enabled is generally treated as a clipping container in Unity. If you are using the Frame to organize the hierarchy and want to keep glows, shadows, or other content that extends beyond the Frame, turn clipping off or export the artwork separately." />
+                </ui:VisualElement>
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading" text="3. Flatten complex elements" />
+                    <ui:Label class="body" text="• Consolidate complex layers. If an icon is built from multiple vectors, Boolean Groups, shadows, strokes, masks, or effects and those details do not need separate nodes in Unity, organize it as a Component or export it as a single image." />
+                    <ui:Label class="body" text="• Flatten masks and Boolean shapes. Complex Mask, Union, Subtract, and Intersect effects may change during conversion. Once the appearance is final, flatten them into an exportable image." />
+                    <ui:Label class="body" text="• Bake blend modes into images. Unity's default UI material does not support advanced blend modes such as Overlay, Screen, Multiply, and Color Dodge. Merge layers that rely on these effects and export them as one image." />
+                    <ui:Label class="body" text="• Bake decorative effects. Bake blur, drop shadows, inner shadows, and stacked layer opacity into decorative icons and backgrounds to preserve their appearance in Unity." />
+                </ui:VisualElement>
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading" text="4. Export settings and transparent bounds" />
+                    <ui:Label class="body" text="• Keep transparent edges. Export can crop transparent pixels around assets. Cropping can change the UI anchors, dimensions, or hit area in Unity." />
+                    <ui:Label class="body" text="• Set an explicit export boundary. For glows, shadows, outlines, or elements that need transparent padding, enclose the artwork in a fixed-size Frame and add an export setting to that Frame. Use the Frame as the export boundary." />
+                    <ui:Label class="body" text="• Keep image sizes consistent. Use the same export Frame dimensions for similar assets, such as button backgrounds, item rarity frames, or avatar frames. This avoids shifts in position or scale when replacing an image in Unity." />
+                    <ui:Label class="body" text="• Choose an export format. Use PNG for transparent UI artwork. For large opaque backgrounds, use JPG or another project-approved format. Choose a format with an alpha channel when the artwork requires transparency." />
+                    <ui:Label class="body" text="• Use a consistent export scale. Follow the project's scale, such as 1x or 2x, across a UI set. Mixing scales can create a mismatch between asset dimensions and the displayed size in Unity." />
+                </ui:VisualElement>
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading" text="5. Fonts and text" />
+                    <ui:Label class="body" text="• Match font names. Match the names of your Figma fonts to the font asset names used in the Unity client. VectoUI converts text to Unity Text or TextMeshPro components." />
+                    <ui:Label class="body" text="• Constrain text bounds. Give multiline text a fixed-width and fixed-height text box so it cannot expand beyond the intended layout." />
+                    <ui:Label class="body" text="• Set alignment explicitly. Set horizontal and vertical alignment in Figma. This is especially important for button labels, titles, and numeric labels that need to stay centered in Unity." />
+                    <ui:Label class="body" text="• Keep editable text as text. Keep text that must change in Unity as text layers. Export decorative lettering, logos, or special text effects as images when the text will remain fixed." />
+                </ui:VisualElement>
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading" text="6. Components, instances, and states" />
+                    <ui:Label class="body" text="• Name components consistently. Use Components for reusable buttons, icons, and labels. Give Components and instances clear names such as btn_confirm and icon_currency_gold." />
+                    <ui:Label class="body" text="• Name instances that need bindings. If an instance must be bound or replaced independently in Unity, give it a descriptive name instead of keeping the default Instance name or an automatically generated copy name." />
+                    <ui:Label class="body" text="• Separate component states. Put states such as normal, pressed, disabled, and selected in separate Frames or Component Variants. Use consistent suffixes such as _normal, _pressed, _disabled, and _selected." />
+                    <ui:Label class="body" text="• Reserve space for dynamic content. Keep container sizes stable and use placeholders for list entries, avatars, inventory slots, and numeric fields that code will populate. This makes them easier to bind and replace in Unity." />
+                </ui:VisualElement>
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading" text="7. Auto Layout and constraints" />
+                    <ui:Label class="body" text="• Use Auto Layout carefully. Auto Layout helps arrange elements in Figma. Unity output depends on the final positions, dimensions, and hierarchy. Before converting complex Auto Layout structures, check that the exported node dimensions are stable." />
+                    <ui:Label class="body" text="• Set explicit dimensions for key elements. Give buttons, dialogs, list items, tabs, and icon containers explicit widths and heights so their size stays stable when content changes." />
+                    <ui:Label class="body" text="• Use constraints as layout hints. Figma Constraints only partially describe the anchoring needed in Unity. For adaptive screens, add Unity anchors, LayoutGroups, or scripts according to your project's conventions." />
+                </ui:VisualElement>
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading" text="8. 9-slice artwork" />
+                    <ui:Label class="body" text="• Adjust slicing in Unity. For stretchable artwork such as dialog backgrounds and button backgrounds, configure the 9-slice settings in Unity manually." />
+                    <ui:Label class="body" text="• Preserve areas that can stretch. Leave clear corners, a consistent border thickness, and enough solid or low-detail space to stretch. This keeps the edges from deforming." />
+                    <ui:Label class="body" text="• Keep the center simple. Use simple artwork in areas that need to stretch extensively. Intricate patterns, gradients, and noise are likely to distort when stretched in Unity." />
+                </ui:VisualElement>
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading" text="9. Pre-conversion checklist" />
+                    <ui:Label class="body" text="• The top-level Frame matches the project's required dimensions." />
+                    <ui:Label class="body" text="• Layers, Frames, Components, and exported assets use only English letters, numbers, and underscores in their names." />
+                    <ui:Label class="body" text="• Hidden layers, unused drafts, and temporary annotations have been removed." />
+                    <ui:Label class="body" text="• Complex icons, masks, blend modes, and effects have been flattened." />
+                    <ui:Label class="body" text="• Assets that need transparent bounds use a fixed-size Frame as the export boundary." />
+                    <ui:Label class="body" text="• Text fonts, text box dimensions, and alignment are correct." />
+                    <ui:Label class="body" text="• 9-slice assets have edges and centers that can stretch as intended." />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="page guide-zh">
+                <ui:VisualElement class="section">
+                    <ui:Label class="body" text="欢迎阅读 VectoUI Figma 制图规范！为了让您的设计稿能一键变成稳定、准确的 Unity UI，请在作图时遵守以下简单规则。核心理念是：您在 Figma 里的 Frame 与图层结构长什么样，Unity 里的节点就长什么样。" />
+                </ui:VisualElement>
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading" text="1. 基础规范" />
+                    <ui:Label class="body" text="• 统一画板： 整个项目请约定一个固定的顶层 Frame 尺寸（如 1920x1080），并以该 Frame 作为一个完整 UI 界面的根节点。" />
+                    <ui:Label class="body" text="• 英文命名： 所有 Page、Frame、Group、Component、图层与导出资源的命名，只能使用英文、数字和下划线（如 icon_gold_big）。请勿使用中文、空格或特殊符号，避免转换或编译报错。" />
+                    <ui:Label class="body" text="• 清理废稿： 转换前，请删除顶层 Frame 外、隐藏或临时测试用的冗余图层，保持结构清爽。" />
+                    <ui:Label class="body" text="• 一稿一界面： 同一个顶层 Frame 中只保留当前界面需要生成的内容。不同状态、弹窗或页面建议拆成独立 Frame，避免无关节点被一起生成。" />
+                </ui:VisualElement>
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading" text="2. Frame、Group 与层级（父子关系）" />
+                    <ui:Label class="body" text="• 优先使用 Frame 承载结构： Figma 里的一个 Frame 或 Group，在 Unity 里会直接对应一个父物体节点。需要明确宽高、裁切范围或布局容器时，请优先使用 Frame。" />
+                    <ui:Label class="body" text="• 合理打组： 请将逻辑相关的元素（如背景、图标、文字、按钮状态）编入同一个 Frame 或 Group 内，避免大量散落图层直接挂在根节点下。" />
+                    <ui:Label class="body" text="• 避免无意义嵌套： 只为了整理视觉而创建的空 Group、单子节点 Group、临时分层 Group，转换前请尽量合并或删除，减少 Unity 节点层级噪音。" />
+                    <ui:Label class="body" text="• 注意裁切设置： 如果 Frame 开启了 Clip content，Unity 中通常也会按裁切容器理解；若只是为了整理层级，不希望裁掉发光、阴影或外扩内容，请关闭裁切或改用单独切图处理。" />
+                </ui:VisualElement>
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading" text="3. 复杂元素扁平化" />
+                    <ui:Label class="body" text="• 合并复杂图层： 如果一个图标是由多个 Vector、Boolean Group、阴影、描边、遮罩或效果拼凑而成，且引擎中不需要保留这些细节，请将它整理为 Component 或直接合并为一张完整图片输出。" />
+                    <ui:Label class="body" text="• 遮罩与布尔形状： 复杂 Mask、Union、Subtract、Intersect 等效果在转换链路中可能无法保持完全一致。最终视觉确定后，请将其扁平化为可导出的图片资源。" />
+                    <ui:Label class="body" text="• 混合模式注意： 引擎默认 UI 材质不支持 Overlay、Screen、Multiply、Color Dodge 等高级混合模式。带有此类效果的图层必须合并为单张图片切出。" />
+                    <ui:Label class="body" text="• 效果类图层： 模糊、投影、内阴影、图层透明度叠加等效果若用于装饰图标或底图，请优先烘焙到图片里，避免 Unity 中还原差异。" />
+                </ui:VisualElement>
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading" text="4. 导出设置与透明边界（划重点）" />
+                    <ui:Label class="body" text="• 防裁切处理： 默认导出资源时，边缘透明像素可能会被裁掉，导致 Unity 中的 UI 锚点、尺寸或点击范围对不上。" />
+                    <ui:Label class="body" text="• 正确做法： 遇到发光、阴影、外描边或需要预留透明边距的元素，请使用一个固定尺寸的外层 Frame 包住该元素，并为这个 Frame 添加 Export setting，以该 Frame 作为导出边界。" />
+                    <ui:Label class="body" text="• 固定切图尺寸： 同一类资源（如按钮底、品质框、头像框）请保持一致的导出 Frame 尺寸，避免 Unity 中替换图片后出现位置或缩放跳动。" />
+                    <ui:Label class="body" text="• 导出格式： 普通透明 UI 图建议导出为 PNG；不透明大底图可按项目约定导出为 JPG 或其他格式。需要透明通道的资源请不要使用会丢失透明度的格式。" />
+                    <ui:Label class="body" text="• 导出倍率： 请按项目统一约定设置导出倍率（如 1x 或 2x），同一套 UI 内不要混用不同倍率，避免资源尺寸与 Unity 显示尺寸不一致。" />
+                </ui:VisualElement>
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading" text="5. 字体与文本" />
+                    <ui:Label class="body" text="• 字体名称映射： Figma 中使用的字体名称，请与 Unity 客户端中使用的字体资产名称保持一致。VectoUI 会自动帮您替换为 Unity Text 或 TextMeshPro 组件。" />
+                    <ui:Label class="body" text="• 文本框边界： 多行文本请使用固定宽高的文本框，避免文本框随内容无限拉长导致排版溢出。" />
+                    <ui:Label class="body" text="• 对齐方式明确： 文本请在 Figma 中设置好水平与垂直对齐方式，尤其是按钮文字、标题文字、数字标签等需要在 Unity 中稳定居中的内容。" />
+                    <ui:Label class="body" text="• 避免文本转曲： 需要在 Unity 中动态替换的文字不要转成 Vector 或图片；只有完全不需要改字的艺术字、Logo 或特殊效果字，才建议作为图片切出。" />
+                </ui:VisualElement>
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading" text="6. 组件、实例与状态" />
+                    <ui:Label class="body" text="• 组件命名统一： 可复用按钮、图标、标签等请使用 Component，并保持 Component 与实例命名清晰，例如 btn_confirm、icon_currency_gold。" />
+                    <ui:Label class="body" text="• 实例可读： 如果实例需要在 Unity 中独立绑定或替换，请给实例本身使用明确命名，不要只保留默认的 Instance 或复制后自动生成的名称。" />
+                    <ui:Label class="body" text="• 状态分离： 按钮的普通、按下、禁用、选中等状态建议拆成清晰的 Frame 或 Component Variant，并使用统一后缀，如 _normal、_pressed、_disabled、_selected。" />
+                    <ui:Label class="body" text="• 动态内容预留： 列表项、头像、道具格、数字区域等需要程序填充的区域，请保留稳定容器尺寸和占位节点，便于 Unity 端绑定与替换。" />
+                </ui:VisualElement>
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading" text="7. Auto Layout 与约束" />
+                    <ui:Label class="body" text="• 谨慎使用 Auto Layout： Auto Layout 可以帮助 Figma 内部排版，但 Unity 生成结果更依赖最终节点的位置、尺寸和层级。复杂 Auto Layout 在转换前请确认实际导出的节点尺寸是稳定的。" />
+                    <ui:Label class="body" text="• 固定关键尺寸： 按钮、弹窗、列表项、页签、图标容器等关键 UI 元素请设置明确宽高，不要依赖内容自然撑开导致尺寸漂移。" />
+                    <ui:Label class="body" text="• 约束只作辅助： Figma 的 Constraints 不等同于 Unity 的完整锚点布局。需要适配的界面，请按项目约定在 Unity 端补充锚点、LayoutGroup 或脚本逻辑。" />
+                </ui:VisualElement>
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading" text="8. 九宫格切图" />
+                    <ui:Label class="body" text="• 手动替换： 针对需要弹性拉伸的弹窗底板、按钮底板等九宫格（9-Slice）元素，目前暂时需要在 Unity 端进行手动参数调整。" />
+                    <ui:Label class="body" text="• 保留拉伸区域： 切图时请保留好直角、边框厚度和足够拉伸的纯色或低变化过渡区，避免九宫格拉伸后边缘变形。" />
+                    <ui:Label class="body" text="• 避免复杂中心纹理： 需要大范围拉伸的中心区域尽量保持简单，复杂花纹、渐变或噪声纹理容易在 Unity 拉伸后产生明显变形。" />
+                </ui:VisualElement>
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading" text="9. 转换前检查清单" />
+                    <ui:Label class="body" text="• 顶层 Frame 尺寸是否符合项目约定。" />
+                    <ui:Label class="body" text="• 图层、Frame、Component、导出资源是否全部使用英文、数字和下划线命名。" />
+                    <ui:Label class="body" text="• 隐藏图层、废稿、临时标注是否已经删除。" />
+                    <ui:Label class="body" text="• 复杂图标、遮罩、混合模式和特效是否已经扁平化。" />
+                    <ui:Label class="body" text="• 需要透明边界的资源是否使用固定尺寸 Frame 作为导出边界。" />
+                    <ui:Label class="body" text="• 文本字体、文本框尺寸和对齐方式是否设置正确。" />
+                    <ui:Label class="body" text="• 九宫格资源是否保留了适合拉伸的边缘和中心区域。" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:ScrollView>
+    </ui:VisualElement>
+</ui:UXML>

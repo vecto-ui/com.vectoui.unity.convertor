@@ -1,0 +1,87 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="GettingStarted.uss" />
+    <ui:VisualElement name="vectoui-learning-guide" class="guide">
+        <ui:VisualElement class="masthead">
+            <ui:VisualElement class="masthead-title">
+                <ui:Label class="title" text="VectoUI for Unity" />
+                <ui:Label class="subtitle guide-en" text="Getting Started" />
+                <ui:Label class="subtitle guide-zh" text="入门指南" />
+            </ui:VisualElement>
+            <ui:VisualElement name="guide-toolbar" class="guide-toolbar" />
+        </ui:VisualElement>
+        <ui:ScrollView name="guide-scroll" class="guide-scroll" mode="Vertical" vertical-scroller-visibility="AlwaysVisible">
+            <ui:VisualElement class="page">
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading guide-en" text="Convert a design into a UI Prefab" />
+                    <ui:Label class="heading guide-zh" text="设计稿转为 UI Prefab" />
+                    <ui:Label class="body guide-en" text="VectoUI converts supported online designs into editable Unity UI Prefabs. In the Unity Editor, open Tools > VectoUI > VectoUI Converter." />
+                    <ui:Label class="body guide-zh" text="VectoUI 将受支持的线上设计稿转换为可编辑的 Unity UI Prefab。在 Unity 编辑器中选择 Tools > VectoUI > VectoUI Converter 打开转换器。" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading guide-en" text="Installation" />
+                    <ui:Label class="heading guide-zh" text="接入插件" />
+                    <ui:Label class="body guide-en" text="For the Asset Store edition, open Window > Package Manager, select My Assets, then download and import VectoUI. The Git edition is an alternative installation. Use one edition per project." />
+                    <ui:Label class="body guide-zh" text="商店版从 Window > Package Manager 的 My Assets 下载并导入。也可通过 Git 安装，每个项目选择其中一种方式。" />
+                    <ui:Foldout name="git-instructions" class="details" text="Git edition" value="false">
+                        <ui:Label class="body guide-en" text="In Window > Package Manager, select +, choose Install package from git URL, and enter the repository URL below. You can also add the following entry under dependencies in Packages/manifest.json. The SSH URL requires a configured SSH key." />
+                        <ui:Label class="body guide-zh" text="在 Window > Package Manager 点击 +，选择 Install package from git URL，输入下方仓库地址。也可将该配置写入 Packages/manifest.json 的 dependencies，SSH 地址需要先配置 SSH Key。" />
+                        <ui:Label class="code" text='git@github.com:vecto-ui/com.vectoui.unity.convertor.git&#10;&#10;"com.vectoui.unity.convertor": "git@github.com:vecto-ui/com.vectoui.unity.convertor.git"' />
+                        <ui:VisualElement name="git-menu-image" class="figure git-menu" />
+                        <ui:VisualElement name="git-url-image" class="figure git-url" />
+                    </ui:Foldout>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading guide-en" text="Authorization and account" />
+                    <ui:Label class="heading guide-zh" text="授权和账号" />
+                    <ui:Label class="body guide-en" text="On first use, review the disclaimer and confirm it to continue. In Settings > Account, enter the API Key from your VectoUI dashboard, then select Bind current device." />
+                    <ui:Label class="body guide-zh" text="首次使用时，请阅读免责声明并确认。打开设置 > 账号，填写 VectoUI 个人中心提供的 API Key，然后点击绑定当前设备。" />
+                    <ui:Label class="reference guide-en" text="VectoUI Dashboard   https://www.vectoui.com/dashboard" />
+                    <ui:Label class="reference guide-zh" text="个人中心   https://www.vectoui.com/dashboard" />
+                <ui:VisualElement name="dashboard-image" class="figure dashboard" />
+                    <ui:VisualElement name="account-image" class="figure account" />
+                    <ui:Label class="body guide-en" text="When your design platform requires an Access Token, obtain its credentials using the corresponding platform instructions." />
+                    <ui:Label class="body guide-zh" text="所选设计平台要求 Access Token 时，按对应平台的说明获取授权信息。" />
+                    <ui:Label class="reference" text="https://www.vectoui.com/docs/prerequisites/obtain-credentials" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading guide-en" text="Generate a Prefab" />
+                    <ui:Label class="heading guide-zh" text="生成 Prefab" />
+                    <ui:Label class="body guide-en" text="After setup, refresh the team list to load its artboards. Select the design you want and click Generate Prefab. Open the generated asset in Unity to continue editing. Design preparation guidelines can help improve the output." />
+                    <ui:Label class="body guide-zh" text="完成配置后，刷新团队以加载画板，选择需要转换的界面，点击生成 Prefab。可在 Unity 中打开生成的资源继续编辑。设计稿可参考以下制作规范。" />
+                    <ui:VisualElement name="generate-image" class="figure generate" />
+                    <ui:Label class="reference" text="Photoshop   https://www.vectoui.com/docs/design-guidelines/ps-guidelines&#10;Sketch   https://www.vectoui.com/docs/design-guidelines/sketch-guidelines" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading guide-en" text="General settings" />
+                    <ui:Label class="heading guide-zh" text="通用设置" />
+                    <ui:Label class="body guide-en" text="Font path specifies where the Converter searches for project fonts. Enable TextMeshPro to generate TMP text components. Set the layer for the generated Prefab and its children. The default layer is UI. Generated text has no outlines or shadows by default. Use post-processing to add these effects." />
+                    <ui:Label class="body guide-zh" text="字体路径指定转换器查找项目字体的位置。勾选启用 TextMeshPro 可生成 TMP 文本组件。可为 Prefab 及子节点设置图层，默认使用 UI。生成的文本默认没有描边和阴影，可通过后处理添加这些效果。" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading guide-en" text="Component binding" />
+                    <ui:Label class="heading guide-zh" text="组件挂载" />
+                    <ui:Label class="body guide-en" text="Enable binding generation in Settings > Advanced. Rules match node names using regular expressions and can attach uGUI components such as Button, Canvas, and ScrollRect. For a user-defined component, choose the custom binding type and use a MonoBehaviour." />
+                    <ui:Label class="body guide-zh" text="在设置 > 高级开启生成绑定类。规则按节点名称进行正则匹配，可为节点挂载 Button、Canvas、ScrollRect 等 uGUI 组件。挂载自定义脚本时应选择自定义绑定类型，脚本需继承 MonoBehaviour。" />
+                    <ui:Label class="body guide-en" text="VectoUI creates the rule asset with built-in rules when the file is missing." />
+                    <ui:Label class="body guide-zh" text="规则文件不存在时，VectoUI 会生成该资源并填入内置规则。" />
+                    <ui:Label class="code" text="Assets/VectoUI/Editor/VectoUIAssetBindeRule.asset" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="section">
+                    <ui:Label class="heading guide-en" text="Post-processing" />
+                    <ui:Label class="heading guide-zh" text="后处理" />
+                    <ui:Label class="body guide-en" text="Implement IVectoUINodePostProcess to customize generated nodes. OnNodePostBuild receives each node and its data, which you can use to rename the GameObject, add custom behavior, or inspect its original JSON." />
+                    <ui:Label class="body guide-zh" text="实现 IVectoUINodePostProcess 可为生成的节点添加后处理。OnNodePostBuild 接收节点与关联数据，可用于重命名 GameObject、添加自定义行为或查看原始 JSON。" />
+                    <ui:Foldout name="code-example" class="details" text="C# example" value="false">
+                        <ui:Label class="code" text='using UnityEngine;&#10;using VectoUI.Builder;&#10;&#10;namespace Game.Editor&#10;{&#10;    public class CustomNodePostProcess : IVectoUINodePostProcess&#10;    {&#10;        public void OnNodePostBuild(VectoUIPostNodeInfo nodeInfo)&#10;        {&#10;            if (nodeInfo.LayerType == "textLayer")&#10;                nodeInfo.GameObject.name = $"txt_{nodeInfo.NodeName}";&#10;            else if (nodeInfo.LayerType == "shape")&#10;                nodeInfo.GameObject.name = $"ic_{nodeInfo.NodeName}";&#10;&#10;            Debug.Log($"OnNodePostBuild: {nodeInfo.RawJson}");&#10;        }&#10;    }&#10;}' />
+                    </ui:Foldout>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:ScrollView>
+    </ui:VisualElement>
+</ui:UXML>
